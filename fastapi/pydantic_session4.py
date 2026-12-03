@@ -233,4 +233,5 @@ val = '{"age":10 , "class":12}'
 
 c = Config(setting=val) 
 print(c)
+print(" <<< "*30)
 
