@@ -175,8 +175,8 @@ print(req)
 print("-"*70)
 
 class prompt(BaseModel):
-    text: str = Field(description="User text value")
-    user_id:  str  = Field(..., description="Caller user id") # ..., make this field mandatory
+    text: str = Field(description="User text value") # it is required
+    user_id:  str  = Field(..., description="Caller user id") # ..., make this field mandatory required
     value: str | None = Field(default=None, description="random value") # it is optional
 
 print(prompt(text="abc",user_id="pqr",value=None))
@@ -196,10 +196,10 @@ print("<->"*60)
 
 #Dynamic data asingn
 class ModelData(BaseModel):
-    model_name : str
-    version: int = 1
+    model_name : str  # optional
+    version: int = 1    # optional
     attribute_val: str = Field(
-        default_factory=lambda data:f"{data['model_name']}:{data['version']}") # it will be dynacmicaly assing this model_name and version 
+        default_factory=lambda data:f"{data['model_name']}:{data['version']}") # (optional) it will be dynacmicaly assing this model_name and version 
     
 
 a= ModelData(model_name="gpt")
