@@ -42,6 +42,117 @@ print("Passed Students:", passed_students)
 print("Average Score of Passed Students:", average_score(passed_students))
 print("Average Score of Empty List:", average_score([]))
 print("<<-"*20)
+
+# Q2. OOP Bank Account with Guardrails (Easy — 7 Points)
+# Build a plain Python class BankAccount (no Pydantic yet):
+
+# Requirements:
+
+# __init__(self, owner: str, balance: float = 0.0) stores owner and balance. Raise ValueError if the initial balance < 0.
+# deposit(self, amount: float) -> float: adds amount to balance and returns the new balance. Raise ValueError if amount <= 0.
+# withdraw(self, amount: float) -> float: subtracts amount from balance and returns the new balance. Raise ValueError if amount <= 0 or if amount > self.balance ("Insufficient funds").
+# __str__(self) -> str: returns a clean readable summary like "BankAccount(owner='Ram', balance=1500.00)".
+# Verification Checks:
+
+# Create an account for "Ram" with 1000.0, deposit 500.0, withdraw 300.0, and print the account.
+# Prove via try / except ValueError that withdrawing 5000.0 and depositing -100.0 both raise ValueError.
+class InsufficientBalanceError(Exception):
+    pass
+
+class BankAccount:
+    def __init__(self, owner: str, balance: float = 0.0):
+        self.own = owner
+        if balance <= 0:
+            raise ValueError("Initial balance can't be 0")
+        else:
+            self.bal = balance
+
+    def deposite(self, amount: float):
+        if amount <= 0:
+            raise ValueError('Amount must be graeter than 0')
+        else:
+            self.bal += amount
+            return self.bal
+
+    def withdraw(self, amount: float):
+        if amount <= 0:
+            raise ValueError('Amount must be graeter than 0')
+        elif amount > self.bal:
+            raise InsufficientBalanceError('Insufficient Balance')
+        else:
+            self.bal -= amount
+            return self.bal
+
+    def __str__(self) -> str:
+        return f'BankAccount(owner={self.own}, balance={self.bal})'
+
+# Verification Checks:
+# Create an account for "Ram" with 1000.0, deposit 500.0, withdraw 300.0, and print the account.
+# Prove via try / except ValueError that withdrawing 5000.0 and depositing -100.0 both raise ValueError.
+
+try: 
+    b = BankAccount(owner='Ram', balance=1000.0)
+    print(b.deposite(amount=500.0))
+    print(b.withdraw(amount=300.0))
+    print(b.__str__())
+    print(str(b))
+    #print(b.withdraw(amount=5000.0))
+    #print(b.deposite(amount=-100.0))
+
+except ValueError as e:
+    print(e)
+except InsufficientBalanceError as e:
+    print(e)
+
+print('<<<'*20)
+
+
+# Q3. OOP Inheritance & Polymorphism (BaseProcessor) (Medium — 7 Points)
+# You are building a lightweight text preprocessing pipeline in pure Python OOP:
+
+# Requirements:
+
+# Create a parent class BaseProcessor:
+# __init__(self, name: str) stores self.name.
+# process(self, text: str) raises NotImplementedError("Subclasses must implement process()").
+# Create child class TextCleaner(BaseProcessor) that overrides process(self, text: str) -> str to strip leading/trailing spaces and convert the text to lowercase.
+# Create child class WordCounter(BaseProcessor) that overrides process(self, text: str) -> int to return the number of words in the cleaned text.
+# Put instances of both subclasses into a processors list, loop over them on "   Hello AI Engineers   ", and print f"{p.name} -> {p.process(sample)}".
+
+class BaseProcessor:
+    def __init__(self, name: str):
+        self.name = name
+
+    def process(self, text: str):
+        raise NotImplementedError('Subclasses must implement process()')
+
+class TextCleaner(BaseProcessor):
+    def process(self, text: str) -> str:
+        return text.strip().lower()
+
+class WordCounter(BaseProcessor):
+    def process(self, text: str) -> int:
+        l = text.split()
+        return int(len(l))
+
+
+try: 
+    processorlist = [ TextCleaner('Cleaner'), WordCounter('Counter')]
+    sample = "   Hello AI Engineers   "
+
+    for p in processorlist:
+        print(f'{p.name} --> {p.process(sample)}')
+except NotImplemented as e:
+    print(e)
+
+
+print('<< <<'*20)
+
+
+
+
+
+
 # Q4. Type-Annotated Functions, Literal, & StrEnum (Easy — 8 Points)
 # Write clean Python type hints (no Pydantic yet) for the following:
 # Requirements:
@@ -615,5 +726,4 @@ course: str | None = None, fees_paid: bool).
 5.Export the entire students list back into a formatted JSON string using adapter.dump_json(students, indent=2).decode().
 6.In-Memory Python List Check: Pass a Python list[dict] (not a JSON string!) with 1 valid student and 1 invalid student (GPA=4.8) to adapter.validate_python(...) inside try / except ValidationError as e: and print the exact failing err["loc"] index."""
 #1 create class
-print(">13<"*20)
-
+print(">12<"*20)
